@@ -8,19 +8,19 @@
 
 ## 실행
 
-Windows 11, JavaScript(브라우저 및 Node.js 24.22.3), Python 3을 사용했습니다. 앱과 수치 실험의 추가 패키지 설치는 필요 없습니다. PNG를 다시 그릴 때만 Pillow가 필요합니다.
+검증 환경은 Windows 11, Chrome, Node.js 24.22.3입니다. 그래프는 Python 3.12.14와 Pillow 13.0.0으로 생성했습니다. 앱과 수치 실험의 추가 패키지 설치는 필요 없습니다. PNG를 다시 그릴 때만 Pillow가 필요합니다.
 
-1. 저장소를 내려받고 `src/index.html`을 최신 Chrome 또는 Edge에서 엽니다.
-2. `data/synthetic_clean.wav`를 선택하고 기본 검출 방식에서 **정적 줄이기**를 누릅니다.
+1. 위의 **브라우저 편집기** 링크를 열어 바로 실행합니다. 로컬에서는 [공개용 프로젝트 ZIP](softwarelab-termproject-leesunwon.zip)을 받아 압축을 푼 뒤 `src/index.html`을 엽니다.
+2. [무잡음 WAV](synthetic_clean.wav)를 내려받아 선택하고 기본 검출 방식에서 **정적 줄이기**를 누릅니다.
 3. 6.8초 → 5.2초, 두 삭제 구간을 확인한 뒤 WAV 또는 CSV를 저장합니다.
-4. `data/synthetic_noise_0020.wav`를 두 방식으로 처리해 결과를 비교합니다.
+4. [잡음 WAV](synthetic_noise_0020.wav)를 내려받아 두 방식으로 처리해 결과를 비교합니다.
 
-PowerShell에서는 프로젝트 폴더에서 다음 명령을 실행합니다.
+재현 실험은 공개용 프로젝트 ZIP을 풀고, `src/`가 들어 있는 폴더에서 PowerShell 명령을 실행합니다.
 
 ```powershell
 Start-Process .\src\index.html
 node src/experiment.cjs
-python -m pip install Pillow
+python -m pip install Pillow==13.0.0
 python src/plot_results.py
 ```
 
@@ -36,7 +36,7 @@ python src/plot_results.py
 | --- | --- | ---: | ---: | ---: |
 | 무잡음 | 고정·적응 | 5.2초 | 0% | 0% |
 | σ=0.020 | 고정 | 6.8초 | 100% | 0% |
-| σ=0.020 | 적응 | 3.9초 | 0% | 23.684% |
+| σ=0.020 | 적응 | 평균 3.9초 | 0% | 23.684% |
 | σ=0.070 | 적응 | 평균 0.666초 | [전체 결과](summary.json) | 평균 89.079% |
 
 무잡음에서 두 정적의 구간별 길이 오차는 각각 0ms이고 유효음 삭제도 0초여서 50ms 이내 및 유효음 삭제 0초 기준을 만족했습니다. 잡음이 커지면 고정 방식이 정적을 건너뛰고, 적응 방식은 작은 유효음까지 정적으로 판단할 수 있습니다. 제거 목표 미달과 유효음 삭제를 함께 봐야 합니다.
@@ -51,7 +51,7 @@ python src/plot_results.py
 
 ## AI 활용 및 출처
 
-OpenAI Codex를 주제 기획, 계획서 및 구현 초안, 테스트 데이터·그래프 생성, 문서와 발표자료 제작에 사용했습니다. 자동 생성된 산출물은 WAV 입출력과 잘못된 형식 처리, 원본/편집 길이, 합성 데이터 정답과 삭제 구간의 교집합, 브라우저 기능 및 PDF 렌더링을 확인해 검증했습니다.
+OpenAI Codex를 주제와 실험 설계, 편집기 및 실험 코드 구현, 테스트 데이터와 그래프 생성, 계획서·발표자료·영상 기획서·대본 제작, GitHub Pages 게시에 사용했습니다. 자동 생성된 산출물은 WAV 입출력과 잘못된 형식 처리, 원본/편집 길이, 합성 데이터 정답과 삭제 구간의 교집합, 브라우저 기능 및 PDF 렌더링을 확인해 검증했습니다.
 
 참고자료는 소프트웨어랩 1-2강 Wave file(3–6쪽), 3강 Integration and differentiation(7–8·25쪽), 5강 Random processing(17–18·22쪽), 12강 Git, 기말 Term Project 안내자료 통합본입니다. 실험용 WAV는 저장소의 스크립트로 직접 생성합니다.
 
