@@ -1,0 +1,115 @@
+{
+  "sampleRate": 16000,
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035
+  ],
+  "inputSeconds": 6.8,
+  "idealOutputSeconds": 5.2,
+  "metrics": [
+    {
+      "sigma": 0,
+      "mode": "fixed",
+      "activeLostPct": 0,
+      "missedRemovalPct": 0,
+      "lengthErrorMs": 0,
+      "outputSeconds": 5.2
+    },
+    {
+      "sigma": 0,
+      "mode": "adaptive",
+      "activeLostPct": 0,
+      "missedRemovalPct": 0,
+      "lengthErrorMs": 0,
+      "outputSeconds": 5.2
+    },
+    {
+      "sigma": 0.004,
+      "mode": "fixed",
+      "activeLostPct": 0,
+      "missedRemovalPct": 0,
+      "lengthErrorMs": 0,
+      "outputSeconds": 5.2
+    },
+    {
+      "sigma": 0.004,
+      "mode": "adaptive",
+      "activeLostPct": 0,
+      "missedRemovalPct": 0,
+      "lengthErrorMs": 0,
+      "outputSeconds": 5.2
+    },
+    {
+      "sigma": 0.01,
+      "mode": "fixed",
+      "activeLostPct": 0,
+      "missedRemovalPct": 0,
+      "lengthErrorMs": 0,
+      "outputSeconds": 5.2
+    },
+    {
+      "sigma": 0.01,
+      "mode": "adaptive",
+      "activeLostPct": 0,
+      "missedRemovalPct": 0,
+      "lengthErrorMs": 0,
+      "outputSeconds": 5.2
+    },
+    {
+      "sigma": 0.02,
+      "mode": "fixed",
+      "activeLostPct": 0,
+      "missedRemovalPct": 100,
+      "lengthErrorMs": 1600,
+      "outputSeconds": 6.8
+    },
+    {
+      "sigma": 0.02,
+      "mode": "adaptive",
+      "activeLostPct": 23.684,
+      "missedRemovalPct": 0,
+      "lengthErrorMs": 1300,
+      "outputSeconds": 3.9
+    },
+    {
+      "sigma": 0.04,
+      "mode": "fixed",
+      "activeLostPct": 0,
+      "missedRemovalPct": 100,
+      "lengthErrorMs": 1600,
+      "outputSeconds": 6.8
+    },
+    {
+      "sigma": 0.04,
+      "mode": "adaptive",
+      "activeLostPct": 23.684,
+      "missedRemovalPct": 0,
+      "lengthErrorMs": 1300,
+      "outputSeconds": 3.9
+    },
+    {
+      "sigma": 0.07,
+      "mode": "fixed",
+      "activeLostPct": 0,
+      "missedRemovalPct": 100,
+      "lengthErrorMs": 1600,
+      "outputSeconds": 6.8
+    },
+    {
+      "sigma": 0.07,
+      "mode": "adaptive",
+      "activeLostPct": 89.079,
+      "missedRemovalPct": 0,
+      "lengthErrorMs": 4534,
+      "outputSeconds": 0.666
+    }
+  ]
+}

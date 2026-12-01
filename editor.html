@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>녹음 정적 편집기</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="editor.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>녹음 정적 편집기</h1>
+      <p>발표 녹음의 긴 정적을 줄이고, 편집 전후를 들어 보세요.</p>
+    </header>
+    <section class="controls" aria-label="편집 설정">
+      <div>
+        <label for="wav-file">원본 녹음</label>
+        <input id="wav-file" type="file" accept=".wav,audio/wav">
+        <p class="hint">16비트 모노 PCM WAV · 50 MB 이하</p>
+      </div>
+      <div>
+        <label for="mode">검출 방식</label>
+        <select id="mode">
+          <option value="fixed">고정 RMS 임계값</option>
+          <option value="adaptive">배경 잡음 기준으로 조정</option>
+        </select>
+        <p class="hint" id="mode-hint">일정한 기준으로 조용한 구간을 찾습니다.</p>
+      </div>
+      <button id="process" type="button" disabled>정적 줄이기</button>
+    </section>
+    <p id="status" role="status">WAV 파일을 선택하면 편집할 수 있습니다.</p>
+    <section id="result" hidden aria-label="편집 결과">
+      <dl class="stats">
+        <div><dt>원본 길이</dt><dd id="original-length"></dd></div>
+        <div><dt>편집 후 길이</dt><dd id="edited-length"></dd></div>
+        <div><dt>줄인 시간</dt><dd id="saved-length"></dd></div>
+      </dl>
+      <div class="wave-section">
+        <div class="section-title">
+          <h2>원본 파형</h2>
+          <span><i></i>삭제한 구간</span>
+        </div>
+        <canvas id="wave" role="img" aria-label="원본 파형과 삭제한 구간"></canvas>
+        <p id="details" class="hint"></p>
+      </div>
+      <div class="players">
+        <div><h2>원본 듣기</h2><audio id="original-audio" controls preload="metadata" aria-label="원본 듣기"></audio></div>
+        <div><h2>편집본 듣기</h2><audio id="edited-audio" controls preload="metadata" aria-label="편집본 듣기"></audio></div>
+      </div>
+      <div class="edits">
+        <h2>편집 구간</h2>
+        <table>
+          <thead><tr><th scope="col">정적 시작–끝</th><th scope="col">삭제 시작–끝</th><th scope="col">줄인 시간</th></tr></thead>
+          <tbody id="cut-list"></tbody>
+        </table>
+        <div class="downloads">
+          <a id="download-wav" download>편집 WAV 저장</a>
+          <a id="download-csv" download>구간 CSV 저장</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+label,start_s,end_s
+calibration,0,0.4
+active,0.4,1.4
+long_pause,1.4,2.6
+soft_active,2.6,3.5
+short_pause,3.5,3.9
+active,3.9,5
+long_pause,5,6
+active,6,6.8
